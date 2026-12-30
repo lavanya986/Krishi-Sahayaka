@@ -1,135 +1,349 @@
-# Krushi Sahayak (ಕೃಷಿ ಸಹಾಯಕ)
-### Smart Farmer Support & Assistance Portal
+# 🌾 Krushi Sahayak – Smart Farmer Support Portal
 
-A complete, responsive, bilingual (**English & Kannada / ಕನ್ನಡ**) MERN stack web application designed to help farmers in Karnataka access reliable crop information, verified government agricultural schemes, expert assistance requests, and complaint tracking — alongside a role-based Admin Management Console.
+**A bilingual agriculture assistance platform for Karnataka farmers.**
 
----
-
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| **Frontend** | React.js (Vite), JavaScript, React Router DOM, Axios, Bootstrap 5, Bootstrap Icons, Custom CSS |
-| **Backend** | Node.js, Express.js, REST APIs, Helmet, CORS, Morgan, Express Validator |
-| **Authentication** | JWT (JSON Web Tokens) + bcryptjs password hashing + Role-Based Access Control |
-| **Database** | MongoDB + Mongoose |
-| **API Testing** | Postman (`Krushi_Sahayak_Postman_Collection.json`) |
+Krushi Sahayak is a MERN stack-based web application designed to help farmers access agricultural information, government schemes, and farming assistance in one place. The application supports both English and Kannada to make agricultural information more accessible to Karnataka farmers.
 
 ---
 
-## Project Structure
+## 1. Project Description
+
+Farmers often face difficulties finding reliable crop information, understanding government schemes, and getting solutions to agricultural problems.
+
+Krushi Sahayak provides a digital platform where farmers can register, log in, explore crop information, view government schemes, submit farming assistance requests, and register complaints.
+
+The platform also provides an admin dashboard to manage farmers, crops, schemes, assistance requests, and complaints.
+
+## 2. Features and Functionality
+
+### Farmer Features
+
+- Farmer registration and login.
+- Secure authentication using JWT.
+- English and Kannada language support.
+- Farmer dashboard.
+- Crop information and cultivation guidance.
+- Karnataka and central government agricultural scheme information.
+- Submit farming assistance requests.
+- Select assistance categories, crops, and priority.
+- View and track assistance request status.
+- Register and track complaints.
+- Manage farmer profile.
+
+### Admin Features
+
+- Admin login and dashboard.
+- View registered farmers.
+- Manage crop information.
+- Manage government schemes.
+- View and manage farmer assistance requests.
+- View and manage complaints.
+- Monitor application statistics.
+
+### Additional Features
+
+- Responsive user interface.
+- REST API integration.
+- MongoDB cloud database.
+- Role-based access control.
+- Password hashing for security.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend build tool |
+| Bootstrap 5 | UI design and responsive styling |
+| React Router | Page navigation |
+| Axios | Frontend and backend communication |
+| Node.js | Backend runtime |
+| Express.js | Backend framework |
+| MongoDB Atlas | Cloud database |
+| Mongoose | Database modelling |
+| JWT | User authentication |
+| bcrypt | Password hashing |
+| Postman | API testing |
+| VS Code | Development environment |
+| Git and GitHub | Version control and project hosting |
+
+## 4. Application Architecture
+
+Krushi Sahayak follows a three-layer architecture.
+
+```text
+             FARMER / ADMIN
+                    |
+                    |
+             REACT FRONTEND
+               (Vite)
+                    |
+                    |
+              AXIOS REQUESTS
+                    |
+                    |
+           NODE.JS + EXPRESS
+               BACKEND
+                    |
+                    |
+              REST APIs
+                    |
+                    |
+              MONGOOSE
+                    |
+                    |
+             MONGODB ATLAS
+                    |
+          ---------------------
+          |        |          |
+        Users    Crops     Schemes
+          |
+     Assistance Requests
+          |
+       Complaints
+```
+
+### Architecture Explanation
+
+**Frontend:** React.js provides the user interface and allows farmers and administrators to interact with the application.
+
+**Backend:** Node.js and Express.js handle API requests, authentication, business logic, and application operations.
+
+**Database:** MongoDB Atlas stores farmer details, crop information, government schemes, assistance requests, and complaints.
+
+**Authentication:** JWT is used to authenticate users, while bcrypt is used for password hashing.
+
+## 5. Project Folder Structure
 
 ```text
 krushi-sahayak/
-├── server/
-│   ├── config/db.js                  # MongoDB connection
-│   ├── controllers/                  # Business logic for each module
-│   ├── middleware/                   # JWT auth, RBAC, validation, error handling
-│   ├── models/                       # Mongoose schemas (User, Crop, Scheme, AssistanceRequest, Complaint)
-│   ├── routes/                       # Express REST API routes
-│   ├── seed/seed.js                  # Bilingual Karnataka crops, verified .gov.in schemes & demo users
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js                     # Express app entry point
+│
 ├── client/
 │   ├── src/
-│   │   ├── components/               # Navbar, Footer, ProtectedRoute, StatusBadge, Admin managers
-│   │   ├── context/                  # LanguageContext (EN/KN) & AuthContext
-│   │   ├── i18n/translations.js      # Full English & Kannada UI dictionary + Karnataka districts
-│   │   ├── pages/                    # Public, Farmer, and Admin pages
-│   │   ├── services/api.js           # Axios instance with JWT interceptor
-│   │   ├── styles/theme.css          # Accessible agritech theme
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── index.html
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── context/
+│   │   └── App.jsx
 │   ├── package.json
-│   └── vite.config.js
+│   └── index.html
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   ├── server.js
+│   └── package.json
+│
 ├── Krushi_Sahayak_Postman_Collection.json
+├── .gitignore
 └── README.md
 ```
 
----
+## 6. Setup and Installation Instructions
 
-## Quick Start
+### Prerequisites
 
-### 1. Configure MongoDB
-Either:
-- **MongoDB Atlas (recommended, free cloud tier):** Create an M0 cluster, copy the connection string, and update `MONGODB_URI` inside `server/.env`.
-- **Local MongoDB:** Ensure MongoDB Community Server is running locally on `mongodb://127.0.0.1:27017/krushi_sahayak`.
+Install the following software:
 
-### 2. Start the Backend (`server`)
+- Node.js and npm
+- Visual Studio Code
+- MongoDB Atlas account
+- Git
+- Postman (for API testing)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd krushi-sahayak
+```
+
+### Step 2: Install Backend Dependencies
+
 ```bash
 cd server
 npm install
-# Verify server/.env has your MONGODB_URI and JWT_SECRET
-npm run seed    # Seeds 8 bilingual crops, 6 verified schemes, demo users & sample records
-npm run dev     # Starts API on http://localhost:5000
 ```
 
-### 3. Start the Frontend (`client`)
-Open a second terminal:
+### Step 3: Configure Environment Variables
+
+Create a `.env` file inside the `server` folder.
+
+Add the following configuration:
+
+```env
+PORT=5000
+NODE_ENV=development
+
+MONGODB_URI=your_mongodb_atlas_connection_string
+
+JWT_SECRET=your_strong_secret_key
+JWT_EXPIRES_IN=7d
+
+CLIENT_URL=http://localhost:5173
+
+SEED_ADMIN_EMAIL=your_admin_email
+SEED_ADMIN_PASSWORD=your_admin_password
+
+SEED_FARMER_EMAIL=your_farmer_email
+SEED_FARMER_PASSWORD=your_farmer_password
+```
+
+**Important:** Never upload your `.env` file or database credentials to GitHub.
+
+### Step 4: Install Frontend Dependencies
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
-npm run dev     # Opens http://localhost:5173
 ```
 
+## 7. Instructions to Run the Application
+
+### Start the Backend
+
+Open a terminal in VS Code:
+
+```bash
+cd server
+npm run dev
+```
+
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### Start the Frontend
+
+Open another terminal:
+
+```bash
+cd client
+npm run dev
+```
+
+Vite displays the frontend URL in the terminal. Open that URL in your browser.
+
+Usually:
+
+```text
+http://localhost:5173
+```
+
+If port 5173 is already occupied, Vite may use port 5174.
+
+### Application Access
+
+1. Open the frontend URL.
+2. Register a new farmer account or log in.
+3. Explore crop information and government schemes.
+4. Submit an assistance request.
+5. Register and track complaints.
+6. Log in as an administrator to manage application information.
+
+**Note:** Demo accounts are available only if the database seed script has been executed. Configure your own credentials rather than publishing private passwords.
+
+## 8. Screenshots and Demonstration
+
+Add actual screenshots of your running application in the `screenshots` folder.
+
+Suggested screenshots:
+
+1. Home Page
+2. Farmer Registration Page
+3. Farmer Login Page
+4. Farmer Dashboard
+5. Crop Information Page
+6. Government Schemes Page
+7. Submit Assistance Request Page
+8. Complaints Page
+9. Admin Dashboard
+
+Example Markdown:
+
+```markdown
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Farmer Dashboard
+![Farmer Dashboard](screenshots/farmer-dashboard.png)
+
+### Crop Information
+![Crop Information](screenshots/crops.png)
+
+### Assistance Request
+![Assistance Request](screenshots/assistance-request.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+```
+
+**Project Demonstration Video:** Add your demonstration video link here after recording it.
+
+## 9. AI Development Experience
+
+AI development tools were used as development assistance during the project.
+
+The development process included using an AI coding assistant to help understand project structure, generate and review code, identify errors, and troubleshoot frontend and backend integration issues.
+
+Examples of AI-assisted development activities included:
+
+- Understanding MERN stack project architecture.
+- Identifying and fixing incorrect component import paths.
+- Troubleshooting backend and MongoDB connection issues.
+- Understanding React components and API integration.
+- Debugging application errors during testing.
+
+### Code0 Development Activities
+
+The assessment requires 3–5 specific activities completed using the Code0 VS Code extension.
+
+**Document the actual Code0 activities below after performing them. Do not mark suggested tasks as completed without using Code0.**
+
+| No. | Code0 Activity | What was done |
+|---|---|---|
+| 1 | Frontend development | Document an actual React component or page developed with Code0. |
+| 2 | Backend API development | Document an actual Express API task completed with Code0. |
+| 3 | Bug fixing | Document an actual bug identified or fixed using Code0. |
+| 4 | Database integration | Document an actual MongoDB/Mongoose task completed using Code0. |
+| 5 | Testing and code review | Document an actual testing or code review task completed using Code0. |
+
+Replace these descriptions with the real activities and outcomes from your development experience.
+
+## 10. Future Enhancements
+
+- Weather information integration.
+- Real-time agricultural market prices.
+- Multilingual voice assistance.
+- AI-based crop disease identification.
+- SMS and notification support.
+- More agricultural services for farmers.
+
+## 11. Conclusion
+
+Krushi Sahayak aims to provide a simple and accessible digital platform for Karnataka farmers. By bringing crop information, government schemes, farming assistance, and complaint management together, the application helps farmers access useful agricultural support through a single platform.
+
 ---
 
-## Demo Accounts (after running `npm run seed`)
+**Project Name:** Krushi Sahayak – Smart Farmer Support Portal
 
-| Role | Email | Password |
-| --- | --- | --- |
-| **Farmer** | `ramesh@krushisahayak.in` | `Farmer@123` |
-| **Farmer 2** | `lakshmi@krushisahayak.in` | `Farmer@123` |
-| **Admin** | `admin@krushisahayak.in` | `Admin@123` |
+**Project Type:** Full Stack Web Application
 
-> Self-registration (`/register`) always assigns the `farmer` role. Admin access is protected by JWT role-based middleware on every admin endpoint.
+**Technology Stack:** MERN Stack
 
----
+**Language Support:** English and Kannada
 
-## REST API Endpoints
-
-| Module | Method | Endpoint | Access |
-| --- | --- | --- | --- |
-| Health | `GET` | `/api/health` | Public |
-| Auth | `POST` | `/api/auth/register` | Public |
-| Auth | `POST` | `/api/auth/login` | Public |
-| Auth | `GET` | `/api/auth/me` | Authenticated |
-| Auth | `PUT` | `/api/auth/profile` | Authenticated |
-| Auth | `PUT` | `/api/auth/change-password` | Authenticated |
-| Crops | `GET` | `/api/crops` (`?search=&category=&season=`) | Public |
-| Crops | `GET` | `/api/crops/:id` | Public |
-| Crops | `POST` / `PUT` / `DELETE` | `/api/crops` / `/api/crops/:id` | Admin |
-| Schemes | `GET` | `/api/schemes` (`?search=&category=&level=`) | Public |
-| Schemes | `POST` / `PUT` / `DELETE` | `/api/schemes` / `/api/schemes/:id` | Admin |
-| Assistance | `POST` | `/api/assistance` | Farmer |
-| Assistance | `GET` | `/api/assistance/my` | Farmer |
-| Assistance | `GET` | `/api/assistance` | Admin |
-| Assistance | `PUT` | `/api/assistance/:id/respond` | Admin |
-| Assistance | `DELETE` | `/api/assistance/:id` | Owner / Admin |
-| Complaints | `POST` | `/api/complaints` | Farmer |
-| Complaints | `GET` | `/api/complaints/my` | Farmer |
-| Complaints | `GET` | `/api/complaints` | Admin |
-| Complaints | `PUT` | `/api/complaints/:id/status` | Admin |
-| Complaints | `DELETE` | `/api/complaints/:id` | Owner / Admin |
-| Dashboard | `GET` | `/api/dashboard/farmer` | Farmer |
-| Dashboard | `GET` | `/api/dashboard/admin` | Admin |
-| Users | `GET` | `/api/users/farmers` | Admin |
-
----
-
-## Verified Government Portal Notice
-
-All seeded government schemes link strictly to verified `.gov.in` portals (`pmkisan.gov.in`, `pmfby.gov.in`, `soilhealth.dac.gov.in`, `myscheme.gov.in/schemes/kcc`, `raitamitra.karnataka.gov.in`, `enam.gov.in`). Krushi Sahayak displays informational summaries only and clearly directs farmers to official portals or their nearest Raitha Samparka Kendra (RSK) for applications.
-
----
-
-## Suggested 5 Code0 Activities Log (for Internship Assessment)
-
-If documenting AI-assisted development in VS Code with Code0, you can record and independently verify these 5 focused tasks:
-1. Reviewing/generating input validation rules in `server/routes/authRoutes.js` and verifying with Postman invalid-input tests.
-2. Adding Kannada translations for a new crop or UI section in `client/src/i18n/translations.js` and verifying language toggle rendering.
-3. Writing an API query filter test in Postman using `Krushi_Sahayak_Postman_Collection.json` (e.g., `?season=Kharif`).
-4. Adding a crop recommendation helper or soil-type filter on `CropsPage.jsx` and testing search results.
-5. Reviewing error handling and JWT expiration edge cases in `server/middleware/auth.js`.
+**Developed as:** Academic / Internship Project
